@@ -153,7 +153,7 @@ const DISCORD_LINK = "";
 
   const avatar = (name, size) => '<span class="avatar ' + (size || "") + '" aria-hidden="true">' + esc(initials(name)) + "</span>";
   const rankChip = (rank) =>
-    '<span class="rank-chip rank-' + rank.id + '"><svg class=" rank-' + rank.id + '" viewBox="0 0 48 48" aria-hidden="true">' + SHIELD + "</svg>" + rank.name + "</span>";
+    '<span class="rank-chip rank-' + rank.id + '"><img src="images/rank-' + rank.id + '.svg" alt="" />' + rank.name + "</span>";
   const emptyRow = (text) => '<li><div class="list-body"><p>' + esc(text) + "</p></div></li>";
 
   function notify(to, kind, title, text) {
@@ -541,13 +541,13 @@ const DISCORD_LINK = "";
     const section = $('section[aria-labelledby="my-rank-title"]');
     if (!section) return;
     const me = currentUser();
-    const title = $("#my-rank-title"), hint = $(".hint", section), bar = $(".progress", section), badge = $("svg.rank-badge", section);
+    const title = $("#my-rank-title"), hint = $(".hint", section), bar = $(".progress", section), badge = $("img.rank-badge", section);
     if (me) {
       const rank = rankOf(me.wins), next = nextRank(rank);
       const pct = next ? Math.min(100, Math.floor(((me.wins - rank.wins) / (next.wins - rank.wins)) * 100)) : 100;
       if (title) title.innerHTML = esc(me.discordName) + " &middot; " + rank.name;
       if (hint) hint.innerHTML = plural(me.wins, "win").replace(/^\d+/, fmt(me.wins)) + " &middot; " + (next ? fmt(next.wins - me.wins) + " more to reach " + next.name : "top rank reached");
-      if (badge) badge.setAttribute("class", "rank-badge rank-" + rank.id);
+      if (badge) { badge.setAttribute("class", "rank-badge rank-" + rank.id); badge.setAttribute("src", "images/rank-" + rank.id + ".svg"); }
       if (bar) {
         bar.setAttribute("aria-valuenow", pct);
         bar.setAttribute("aria-label", next ? "Progress to " + next.name : "Top rank reached");
@@ -556,7 +556,7 @@ const DISCORD_LINK = "";
     } else {
       if (title) title.textContent = "Guest";
       if (hint) hint.innerHTML = '<a href="login.html">Sign in</a> to see your rank and progress.';
-      if (badge) badge.setAttribute("class", "rank-badge rank-member");
+      if (badge) { badge.setAttribute("class", "rank-badge rank-member"); badge.setAttribute("src", "images/rank-member.svg"); }
       if (bar) { bar.setAttribute("aria-valuenow", 0); if (bar.firstElementChild) bar.firstElementChild.style.width = "0%"; }
     }
     $$(".rank-tier").forEach((tier) => {

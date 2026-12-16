@@ -18,9 +18,9 @@ const DISCORD_LINK = "";
   const RANKS = [
     { id: "member", name: "Member", wins: 0 },
     { id: "veteran", name: "Veteran", wins: 100 },
-    { id: "elite", name: "Elite", wins: 500 },
-    { id: "legend", name: "Legend", wins: 1000 },
-    { id: "god", name: "God", wins: 2000 },
+    { id: "elite", name: "Elite", wins: 200 },
+    { id: "legend", name: "Legend", wins: 500 },
+    { id: "god", name: "God", wins: 1000 },
   ];
 
   const MODES = {
